@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML5 Platformer Game</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="game-shell">
+      <div class="game-header">
+        <h1>Canvas Platformer</h1>
+        <p>Move: A / D or Arrow Keys | Jump: W / Up or Space | M: Mute</p>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="gameCanvas" aria-label="Platformer game canvas"></canvas>
+        <div class="hud" id="hudPanel">
+          <div class="hud-item">Score: <span id="scoreValue">0</span></div>
+          <div class="hud-item">Coins: <span id="coinsValue">0</span></div>
+          <div class="hud-item">Lives: <span id="livesValue">3</span></div>
+          <div class="hud-item">
+            Highscore: <span id="highScoreValue">0</span>
+          </div>
+          <button id="muteButton" class="control-button">Mute</button>
+          <button id="restartButton" class="control-button">Restart</button>
+        </div>
+
+        <div class="overlay screen" id="startScreen">
+          <div class="panel">
+            <h2>Platformer Adventure</h2>
+            <p>Collect all coins, avoid enemies, and reach victory.</p>
+            <ul>
+              <li>Use Arrow Keys / A D to move</li>
+              <li>Jump with W / Up or Space</li>
+              <li>Press M to mute sound</li>
+            </ul>
+            <button id="startButton" class="large-button">Start Game</button>
+          </div>
+        </div>
+
+        <div class="overlay screen hidden" id="gameOverScreen">
+          <div class="panel">
+            <h2>Game Over</h2>
+            <p>Try again and beat your best score.</p>
+            <div class="result">
+              Final Score: <span id="finalScore">0</span>
+            </div>
+            <button id="retryButton" class="large-button">Restart</button>
+          </div>
+        </div>
+
+        <div class="overlay screen hidden" id="victoryScreen">
+          <div class="panel">
+            <h2>Victory!</h2>
+            <p>All coins collected. Great job!</p>
+            <div class="result">
+              Final Score: <span id="victoryScore">0</span>
+            </div>
+            <button id="victoryRestartButton" class="large-button">
+              Play Again
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
